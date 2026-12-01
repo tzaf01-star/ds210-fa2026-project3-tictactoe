@@ -12,7 +12,7 @@ pub type Heuristic = fn(&Board) -> i32;
 
 /// What your agent is called in standings. Change this when you enter the tournament:
 /// letters, digits and underscores only, up to 20 characters.
-pub const AGENT_NAME: &str = "Minimax";
+pub const AGENT_NAME: &str = "Alpha";
 
 pub struct Minimax {
     /// How many moves ahead to look. `usize::MAX` means all the way to the end.
@@ -118,7 +118,58 @@ pub fn score_only(board: &Board) -> i32 {
 /// Your heuristic: a guess at how the game will end from a position that isn't finished.
 /// Positive favors X, negative favors O, and the units are runs of three, like `score()`.
 pub fn my_heuristic(board: &Board) -> i32 {
-    // Checkpoint 3. `board.score()` is a reasonable first guess: it says who is ahead.
-    // It's also blind to everything that hasn't finished yet. Make it see more.
-    board.score()
+    let n = board.size();
+    let mut score = 0;
+
+    let directions: [(isize, isize); 4] = [
+        (0, 1),
+        (1, 0),
+        (1, 1),
+        (1, -1),
+    ];
+
+    for row in 0..n {
+        for col in 0..n {
+            for (dr, dc) in directions {
+                let end_row = row as isize + 2 * dr;
+                let end_col = col as isize + 2 * dc;
+
+                if end_row < 0
+                    || end_col < 0
+                    || end_row >= n as isize
+                    || end_col >= n as isize
+                {
+                    continue;
+                }
+
+                let mut x = 0;
+                let mut o = 0;
+                let mut empty = 0;
+
+                for step in 0..3 {
+                    let r = (row as isize + step * dr) as usize;
+                    let c = (col as isize + step * dc) as usize;
+
+                    match board.cell(r, c) {
+                        Cell::X => x += 1,
+                        Cell::O => o += 1,
+                        Cell::Empty => empty += 1,
+                        Cell::Wall => {}
+                    }
+                }
+
+                if x == 3 {
+                    score += 4;
+                } else if o == 3 {
+                    score -= 4;
+                } else if x == 2 && empty == 1 {
+                    score += 1;
+                } else if o == 2 && empty == 1 {
+                    score -= 1;
+                }
+            }
+        }
     }
+
+    score
+}
