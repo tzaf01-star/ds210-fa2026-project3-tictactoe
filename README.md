@@ -66,15 +66,22 @@ Answer the questions from the project handout here, under the headings below. Le
 **Write the answers yourself.** AI can help you understand a question, but the words here have to be yours. The AI citation at the end is required: what you used, for what, and how. If you used none, say so.
 
 ### 1. Clone or undo
+Cloning creates a separate copy of the board for each move, which requires additional memory and time. Applying and undoing moves allows Minimax to reuse the same board, making the search more memory-efficient.
 
 ### 2. One trait, many agents
+All agents implement the same Agent trait but use different strategies to choose their moves. This allows the game to interact with different agents through the same interface without knowing their internal implementation.
 
 ### 3. Why `Vec<Box<dyn Agent>>`
+A regular vector can only store elements of the same type. Using Vec<Box<dyn Agent> allows us to store different types of agents in one vector, as long as they implement the Agent trait.
 
 ### 4. How big is the tree
+The number of possible move sequences grows factorially as the board size increases. Since searching the entire game tree on a 5x5 board is computationally expensive, we limit the search depth and use a heuristic to evaluate unfinished positions.
 
 ### 5. Your heuristic
+My heuristic evaluates both completed sequences and potential scoring opportunities. It assigns positive values to X and negative values to O, allowing Minimax to consider future opportunities rather than only the current board score.
 
 ### 6. Process
 
+
 ### AI citation
+I used ChatGPT to help generate implementation code, understand Minimax, develop the heuristic, implement the tournament, and clarify Git commands and project requirements.
