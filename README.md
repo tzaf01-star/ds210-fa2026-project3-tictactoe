@@ -81,7 +81,7 @@ The number of possible move sequences grows factorially as the board size increa
 My heuristic evaluates both completed sequences and potential scoring opportunities. It assigns positive values to X and negative values to O, allowing Minimax to consider future opportunities rather than only the current board score.
 
 ### 6. Process
-
+I initially increased the Minimax search depth from 2 to 4 independently, significantly improving the agent’s performance, before exploring additional strategies through online research, experimentation, and AI-assisted debugging.
 
 ### AI citation
 I used ChatGPT to help generate implementation code, understand Minimax, develop the heuristic, implement the tournament, and clarify Git commands and project requirements.
