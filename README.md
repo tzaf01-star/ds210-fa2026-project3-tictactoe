@@ -121,4 +121,4 @@ Arena tournament result
 I initially increased the Minimax search depth from 2 to 4 independently, significantly improving the agent’s performance, before exploring additional strategies through online research, experimentation, and AI-assisted debugging.
 
 ### AI citation
-I used ChatGPT to help generate implementation code, understand Minimax, develop the heuristic, implement the tournament, and clarify Git commands and project requirements.
+I used ChatGPT to help me writting the code, understand Minimax, develop the heuristic, implement the tournament, and clarify Git commands and project requirements.
