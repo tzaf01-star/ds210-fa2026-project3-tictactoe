@@ -1,10 +1,10 @@
 # Project 3: Tic Tac Toe
 
-**Author:** _your name here_
+**Author:** Timur Zafesov
 
-**GitHub username:** _the account your project repos are under_
+**GitHub username:** tzaf01-star
 
-**Agent name for the tournament:** _letters, digits and underscores, up to 20 characters. Set `AGENT_NAME` in `src/minimax.rs` to match_
+**Agent name for the tournament:**  Alpha
 
 
 
@@ -66,19 +66,56 @@ Answer the questions from the project handout here, under the headings below. Le
 **Write the answers yourself.** AI can help you understand a question, but the words here have to be yours. The AI citation at the end is required: what you used, for what, and how. If you used none, say so.
 
 ### 1. Clone or undo
-Cloning creates a separate copy of the board for each move, which requires additional memory and time. Applying and undoing moves allows Minimax to reuse the same board, making the search more memory-efficient.
+Cloning the board for every potential move requires additional memory allocation and computational time. Applying and undoing moves allows Minimax to reuse the same board throughout the recursive search. Cloning takes O(n²) time, whereas applying and undoing a move takes amortized O(1) time.
 
 ### 2. One trait, many agents
-All agents implement the same Agent trait but use different strategies to choose their moves. This allows the game to interact with different agents through the same interface without knowing their internal implementation.
+The Agent trait defines a common set of behaviors that different agents must implement, regardless of their individual strategies. This allows the game runner to interact with Minimax, Greedy, Random and other agents through the same interface without modifying the game runner itself.
 
 ### 3. Why `Vec<Box<dyn Agent>>`
-A regular vector can only store elements of the same type. Using Vec<Box<dyn Agent> allows us to store different types of agents in one vector, as long as they implement the Agent trait.
+A vector requires all its elements to have the same type and size. Since different agents may have different concrete types and sizes, Box<dyn Agent> provides uniformly sized owning handles to these agents. This allows us to store multiple agent implementations in a single vector.
 
 ### 4. How big is the tree
-The number of possible move sequences grows factorially as the board size increases. Since searching the entire game tree on a 5x5 board is computationally expensive, we limit the search depth and use a heuristic to evaluate unfinished positions.
+The number of possible move sequences grows factorially when searching the entire game. Since searching the entire game tree on a 5×5 board is computationally expensive, we limit the search depth and use a heuristic to evaluate unfinished positions.
+
+| Board size | Depth 2 | Depth 3 | Depth 4 |
+|---|---:|---:|---:|
+| 5×5 | 0.000 s | 0.010 s | 0.127 s |
+| 7×7 | 0.003 s | 0.081 s | 2.690 s (forfeit) |
+
+Number of theoretical search leaves
+| Board size | Depth 2 | Depth 3 | Depth 4 |
+|---|---:|---:|---:|
+| 5×5 | 600 | 13,800 | 303,600 |
+| 7×7 | 2,352 | 110,544 | 5,085,024 |
+
+Increasing depth from 3 to 4 increased computation time by 12.7 times on the 5×5 board and approximately 33.2 times on the 7×7 board.
+
+Alpha won five of the six games.
+
+Depth 4 on the 7×7 board exceeded the one-second time limit, resulting in a forfeit.
+
+Approximate time complexity: O(n^(2d+2)), where n is the board's side length and d is the search depth.
 
 ### 5. Your heuristic
 My heuristic evaluates both completed sequences and potential scoring opportunities. It assigns positive values to X and negative values to O, allowing Minimax to consider future opportunities rather than only the current board score.
+
+Heuristic weights
+| Sequence | Weight |
+|---|---:|
+| Three X marks | +4 |
+| Two X marks and one empty cell | +1 |
+| Two O marks and one empty cell | -1 |
+| Three O marks | -4 |
+| Other combinations | 0 |
+
+Arena tournament result
+| Rank | Agent | Points | Wins | Draws | Losses | Win rate |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | mine (depth 4) | 139 | 46 | 1 | 1 | 95.8% |
+| 2 | mine (depth 2) | 99 | 31 | 6 | 11 | 64.6% |
+| 3 | score only (depth 4) | 58 | 15 | 13 | 20 | 31.3% |
+| 4 | score only (depth 2) | 41 | 11 | 8 | 29 | 22.9% |
+| 5 | Greedy | 7 | 1 | 4 | 43 | 2.1% |
 
 ### 6. Process
 I initially increased the Minimax search depth from 2 to 4 independently, significantly improving the agent’s performance, before exploring additional strategies through online research, experimentation, and AI-assisted debugging.

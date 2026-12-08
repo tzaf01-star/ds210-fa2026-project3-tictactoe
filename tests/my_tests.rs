@@ -28,6 +28,16 @@ fn test_diagonal_win_for_o() {
     assert_eq!(board.score(), -1);
 }
 
+#[test]
+fn test_down_left_diagonal() {
+    let board = Board::from_rows(&[
+        "..X",
+        ".X.",
+        "XOO",
+    ]);
+
+    assert_eq!(board.score(), 1);
+}
 //Test 2:Two X's in a row should not count as a win.
 #[test]
 fn test_incomplete_row() {

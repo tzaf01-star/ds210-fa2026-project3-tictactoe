@@ -84,9 +84,11 @@ pub fn round_robin(
             }
         }
     }
-
-    standings.sort_by(|a, b| b.points().cmp(&a.points()));
-    standings}
+    standings.sort_by(|a, b| {
+    b.points().cmp(&a.points())
+        .then_with(|| a.name.cmp(&b.name))});
+standings
+}
 
 /// Print standings as a table.
 pub fn print_standings(standings: &[Standing]) {
